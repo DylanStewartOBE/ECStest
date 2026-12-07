@@ -1,0 +1,510 @@
+{
+  "_about": "FG 2000 system data for the elevation configurator pilot. Every value carries a source key (see 'sources'). Values marked 'needs_obe' are not in OBE's published documents and must come from OBE.",
+  "system": {
+    "id": "obe-fg2000",
+    "name": "FG-2000 Storefront",
+    "manufacturer": "OBE",
+    "type": "storefront",
+    "configuration": "center set",
+    "face_width_in": 1.75,
+    "depth_in": 4.5,
+    "sightline_in": 1.75,
+    "thermal": "non-thermal",
+    "u_factor_listing": "> 0.43",
+    "infill_typical_in": 0.25,
+    "infill_adaptable_in": [
+      0.3125,
+      0.375
+    ],
+    "infill_type": "monolithic",
+    "glazing_methods": [
+      "outside glazed",
+      "inside glazed"
+    ],
+    "assembly_methods": [
+      "screw spline",
+      "shear block",
+      "stack"
+    ],
+    "pilot_assembly_method": "screw spline",
+    "air_infiltration": {
+      "cfm_per_sf": 0.06,
+      "test_psf": 6.24,
+      "standard": "ASTM E283"
+    },
+    "water_resistance_psf": 10,
+    "alloy_spec": "ASTM B221 6063-T5 (spec section); structural charts use T6 at 15,000 psi allowable",
+    "source": [
+      "obe-site",
+      "sell-sheet",
+      "install-manual",
+      "spec"
+    ]
+  },
+  "manufacturing": {
+    "stock_length_in": 291,
+    "stock_length_label": "24'-3\"",
+    "source": [
+      "obe-mfg-standard"
+    ]
+  },
+  "finishes": {
+    "options": [
+      "Clear Anodized",
+      "Dark Bronze Anodized",
+      "Black Anodized",
+      "Bone White Paint",
+      "Standard Paint Selection"
+    ],
+    "source": [
+      "obe-site"
+    ]
+  },
+  "extrusions": [
+    {
+      "part": "FG-2100",
+      "description": "Jamb or intermediate mullion",
+      "role": [
+        "jamb",
+        "mullion"
+      ]
+    },
+    {
+      "part": "FG-2101",
+      "description": "Open back door jamb / heavy mullion",
+      "role": [
+        "door_jamb",
+        "heavy_mullion"
+      ]
+    },
+    {
+      "part": "FG-2102",
+      "description": "Horizontal / mullion filler",
+      "role": [
+        "filler"
+      ]
+    },
+    {
+      "part": "FG-2103",
+      "description": "Outside glazed head / inside glazed sill / intermediate mullion option",
+      "role": [
+        "head"
+      ]
+    },
+    {
+      "part": "FG-2104",
+      "description": "Intermediate horizontal",
+      "role": [
+        "intermediate_horizontal"
+      ]
+    },
+    {
+      "part": "FG-2105",
+      "description": "Outside glazed sill / inside glazed head",
+      "role": [
+        "sill"
+      ]
+    },
+    {
+      "part": "FG-2106",
+      "description": "Glass stop",
+      "role": [
+        "glass_stop"
+      ]
+    },
+    {
+      "part": "FG-2107",
+      "description": "Stack system intermediate mullion / tubular door jamb",
+      "role": [
+        "mullion_stack",
+        "door_jamb"
+      ]
+    },
+    {
+      "part": "FG-2108",
+      "description": "Expansion mullion half",
+      "role": [
+        "expansion_mullion"
+      ]
+    },
+    {
+      "part": "FG-2109",
+      "description": "Expansion mullion half",
+      "role": [
+        "expansion_mullion"
+      ]
+    },
+    {
+      "part": "FG-2110",
+      "description": "Self-mating 180 degree post",
+      "role": [
+        "post_180"
+      ]
+    },
+    {
+      "part": "FG-2111",
+      "description": "Corner mullion half",
+      "role": [
+        "corner"
+      ]
+    },
+    {
+      "part": "FG-2112",
+      "description": "Corner mullion closure",
+      "role": [
+        "corner"
+      ]
+    },
+    {
+      "part": "FG-2115",
+      "description": "Sill insert (stack assembly)",
+      "role": [
+        "stack"
+      ]
+    },
+    {
+      "part": "FG-2122",
+      "description": "Aluminum flat filler",
+      "role": [
+        "filler"
+      ]
+    },
+    {
+      "part": "FG-2138",
+      "description": "135 degree corner mullion",
+      "role": [
+        "corner"
+      ]
+    },
+    {
+      "part": "FG-2139",
+      "description": "Head receptor (1-piece)",
+      "role": [
+        "head_receptor"
+      ]
+    },
+    {
+      "part": "FG-2140",
+      "description": "Mullion filler at 135 degree corner",
+      "role": [
+        "corner"
+      ]
+    },
+    {
+      "part": "FG-2141",
+      "description": "Sidelite base horizontal / sill",
+      "role": [
+        "sidelite_base"
+      ]
+    },
+    {
+      "part": "FG-2152",
+      "description": "Intermediate horizontal (stack assembly)",
+      "role": [
+        "stack"
+      ]
+    },
+    {
+      "part": "FG-2154",
+      "description": "Adjustable mullion half",
+      "role": [
+        "adjustable_mullion"
+      ]
+    },
+    {
+      "part": "FG-2155",
+      "description": "Adjustable mullion half",
+      "role": [
+        "adjustable_mullion"
+      ]
+    },
+    {
+      "part": "FG-2158",
+      "description": "Head channel (stack assembly)",
+      "role": [
+        "stack"
+      ]
+    },
+    {
+      "part": "FG-2159",
+      "description": "Head insert (stack assembly)",
+      "role": [
+        "stack"
+      ]
+    },
+    {
+      "part": "FG-2160",
+      "description": "Sill channel (stack assembly)",
+      "role": [
+        "stack"
+      ]
+    },
+    {
+      "part": "FG-2169",
+      "description": "Subsill (typical)",
+      "role": [
+        "subsill"
+      ]
+    },
+    {
+      "part": "FG-2180",
+      "description": "Subsill (inside glazed system only)",
+      "role": [
+        "subsill"
+      ]
+    },
+    {
+      "part": "FG-2188",
+      "description": "Thermal flat filler",
+      "role": [
+        "filler"
+      ]
+    },
+    {
+      "part": "FG-2246",
+      "description": "Subsill option (outside glazed only)",
+      "role": [
+        "subsill"
+      ]
+    },
+    {
+      "part": "FG-2260",
+      "description": "Subsill (limited to 8 psf water)",
+      "role": [
+        "subsill"
+      ]
+    },
+    {
+      "part": "FG-1123",
+      "description": "Pocket filler",
+      "role": [
+        "filler"
+      ]
+    },
+    {
+      "part": "FG-1190",
+      "description": "Pocket filler",
+      "role": [
+        "filler"
+      ]
+    },
+    {
+      "part": "MO-243",
+      "description": "Head receptor (2-piece)",
+      "role": [
+        "head_receptor"
+      ]
+    },
+    {
+      "part": "MO-244",
+      "description": "Head receptor (2-piece) closure",
+      "role": [
+        "head_receptor"
+      ]
+    }
+  ],
+  "extrusions_note": "Part names checked against the install manual parts list (pages 33-35). Weights (lb/ft) are needs_obe.",
+  "extrusion_weight_lb_ft": "needs_obe",
+  "section_properties": {
+    "_axis": "Strong axis (wind) unless noted. Units in^4 and in^3.",
+    "members": [
+      {
+        "members": [
+          "FG-2100",
+          "FG-2102"
+        ],
+        "Ix_in4": 2.607,
+        "Sx_in3": 1.159,
+        "use": "screw spline mullion with filler"
+      },
+      {
+        "members": [
+          "FG-2101",
+          "FG-2102"
+        ],
+        "Ix_in4": 3.22,
+        "Sx_in3": 1.431,
+        "use": "heavy mullion with filler"
+      },
+      {
+        "members": [
+          "FG-2107"
+        ],
+        "Ix_in4": 2.923,
+        "Sx_in3": 1.299,
+        "use": "stack / tubular mullion"
+      },
+      {
+        "members": [
+          "FG-2104"
+        ],
+        "I_in4": 0.365,
+        "S_in3": 0.395,
+        "use": "intermediate horizontal, dead load (vertical) axis"
+      },
+      {
+        "members": [
+          "RS-1"
+        ],
+        "material": "A36 steel",
+        "Ix_in4": 2.1,
+        "Sx_in3": 1.003,
+        "use": "steel reinforcement"
+      }
+    ],
+    "allowable_stress_psi": {
+      "aluminum_6063_T6": 15000,
+      "steel_A36": 20000
+    },
+    "wind_deflection": "AAMA TIR-A11: L/175 up to 13'-6\", L/240 + 1/4\" above 13'-6\", 1-1/4\" maximum; single span",
+    "dead_load": "Intermediate horizontal max 1/8\" deflection at center; 1/4\" glass at 3.25 psf on two setting blocks at 1/4 or 1/8 points",
+    "source": [
+      "structural-chart"
+    ]
+  },
+  "subsills": [
+    {
+      "part": "FG-2169",
+      "height_in": 0.125,
+      "use": "typical",
+      "end_dam": "FG-2000-FP-4"
+    },
+    {
+      "part": "FG-2246",
+      "height_in": 0.5,
+      "use": "option, outside glazed and shear block only",
+      "end_dam": "FG-3000-FP-78"
+    },
+    {
+      "part": "FG-2260",
+      "height_in": 0.125,
+      "use": "limited to 8 psf water",
+      "end_dam": "FG-2000-FP-2"
+    },
+    {
+      "part": "FG-2180",
+      "height_in": 0.375,
+      "use": "inside glazed only",
+      "end_dam": "FG-2000-FP-2"
+    }
+  ],
+  "frame_rules": {
+    "perimeter_joint_min_in": 0.25,
+    "frame_width": "rough opening width - both jamb perimeter joints",
+    "frame_height": "rough opening height - head and sill perimeter joints",
+    "dlo_glass_add_in": 0.625,
+    "glass_bite_in": 0.3125,
+    "glass_size": "DLO + 5/8\" each way",
+    "expansion_verticals": "Required when elevation width exceeds 24 ft; max spacing 20 ft on mullion centerlines; min 7/16\" clearance jamb to end dam. Not available with stack assembly.",
+    "source": [
+      "install-manual"
+    ]
+  },
+  "cut_rules_typical": {
+    "_units": "inches; 'per_ft' means per foot of DLO",
+    "subsill_no_entrance": "frame_width + 1/4",
+    "subsill_with_entrance": "frame_width (door jamb to perimeter joint) + 1/8; butts tight to door jamb",
+    "mullion_and_mullion_filler": "frame_height - subsill_height",
+    "door_jamb_and_sidelite_filler": "rough_opening_height - head_perimeter_joint",
+    "horizontal": "DLO",
+    "horizontal_glass_stop": "DLO - 1/16",
+    "air_seal_gasket_V-11": "mullion_height",
+    "glazing_gasket_FG-1133_horizontal": "DLO + 1/4 per_ft",
+    "glazing_gasket_FG-1133_vertical": "DLO + 3/4 + 1/4 per_ft",
+    "source": [
+      "install-manual"
+    ]
+  },
+  "fab_operations": [
+    {
+      "id": "fg2000-ss-og-vertical-holes",
+      "applies_to": "vertical (FG-2100 / FG-2101) at each horizontal, screw spline outside glazed",
+      "operation": "drill",
+      "diameter_in": 0.257,
+      "drill": "F",
+      "holes_per_intersection": 2,
+      "across_depth_in": [
+        1.25,
+        3.25
+      ],
+      "across_depth_note": "Measured from one face of the 4-1/2\" depth per Figure 4; which face (interior or exterior) to be confirmed.",
+      "along_length_in": {
+        "head": "1-1/2 below top of mullion (head sightline 1-3/4)",
+        "intermediate_horizontal": "1-1/16 below top of horizontal (horizontal sightline 1-3/4)",
+        "sill": "11/16 above bottom of mullion (sill sightline 1-3/4)"
+      },
+      "fastener": "FS-8 1/4\" x 1\" HH B Pt. screw spline assembly fastener",
+      "tooling": [
+        "EZ Punch",
+        "DJ-5 drill fixture"
+      ],
+      "source": [
+        "install-manual"
+      ]
+    }
+  ],
+  "accessories": {
+    "glazing_gasket": "FG-1133",
+    "light_glazing_gasket": "FG-1134",
+    "heavy_glazing_gasket": "FG-5125",
+    "setting_block": "FG-1136",
+    "air_seal_gasket": "V-11",
+    "splice_sheet": "UW-466 2\" wide silicone splice sheet",
+    "joint_sealant_tape": "SM5601 1/2\" x 1/8\"",
+    "screw_spline_fastener": "FS-8",
+    "source": [
+      "install-manual"
+    ]
+  },
+  "anchoring": {
+    "rule": "Anchors no more than 4\" from either side of each vertical; anchor size and frequency by structural review.",
+    "source": [
+      "install-manual"
+    ]
+  },
+  "details": {
+    "_about": "OBE CAD detail numbers in the FG 2000 Storefront DWG, for the configurator's section library.",
+    "H0501": "Intermediate horizontal (outside glazed)",
+    "H0502": "Head (outside glazed)",
+    "H0503": "Sill (outside glazed)",
+    "H0504": "Sill (8 psf water, outside glazed)",
+    "H0505": "Sill option (outside glazed)",
+    "H0506": "Intermediate horizontal (stack)",
+    "H0507": "Head (stack)",
+    "H0508": "Sill (stack)",
+    "H0511": "Head with 1-piece receptor",
+    "H0512": "Head with 2-piece receptor",
+    "H0514": "Intermediate horizontal (inside glazed)",
+    "H0515": "Head (inside glazed)",
+    "H0516": "Sill (inside glazed)",
+    "H0519": "Horizontal at operable window",
+    "H0543": "Sidelite base sill",
+    "V0501": "Jamb",
+    "V0502": "Jamb option",
+    "V0503": "Typical vertical",
+    "V0504": "Typical vertical (stack)",
+    "V0506": "Vertical option",
+    "V0507": "Expansion vertical",
+    "V0508": "Adjustable vertical (168 to 178 degrees)",
+    "V0510": "135 degree outside corner",
+    "V0511": "90 degree outside corner",
+    "V0512": "90 degree inside corner",
+    "V0514": "135 degree inside corner",
+    "V0515": "180 degree post",
+    "V0516": "3-way post",
+    "M0501": "Subsill splicing and end dams",
+    "M0548": "Glazing options",
+    "source": [
+      "dwg"
+    ]
+  },
+  "sources": {
+    "obe-site": "OBE FG-2000 system page and catalog data, https://www.obe.com/systemDetails?categoryCode=fg_2000 (retrieved 2026-12-07)",
+    "sell-sheet": "OBE FG-2000 Sell Sheet (PDF from the system page)",
+    "install-manual": "OBE FG-2000 Storefront Installation and Glazing Manual, version 2024-0717",
+    "structural-chart": "OBE FG-2000 Storefront Windload and Dead Load Charts, November 2011",
+    "spec": "OBE FG-2000 Specifications (DOCX from the system page)",
+    "dwg": "OBE FG 2000 Storefront DWG, center set 1-3/4\" x 4-1/2\"",
+    "obe-mfg-standard": "OBE manufacturing standard, stated by the project owner: every extrusion is 24'-3\""
+  }
+}
