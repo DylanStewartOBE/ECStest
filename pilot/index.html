@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FG 2000 Elevation Pilot</title>
+<meta name="claude:search" content="A storefront elevation configurator for the FG 2000 flush-glazed framing system. Enter a rough opening, bays and horizontals to get a dimensioned elevation drawing, cut list, glass list, stock-bar nesting with aluminum weight, and preliminary structural and code checks. Looks like a fabrication shop drawing sheet with the frame drawn in the chosen finish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for estimators, shop-drawing precise
+   IDEA a fabrication shop drawing sheet: elevation, cut list, bar layout, title block
+   PICTURE the elevation drawn to scale in the chosen finish, flags marked on it
+   COLOUR white sheet, graphite ink, frame in finish colour, glass tint, signal red for flags, green for pass
+   TYPE Barlow Condensed for headings and figures, Barlow for text
+   LAYOUT laptop: inputs left 340px, elevation + figures right; below, checks and tables full width. phone: title, drawing, inputs, tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--ink:light-dark(#15191d,#e6e9ec);--mute:light-dark(#5b646c,#9aa4ad);--line:light-dark(#d9dee2,#2c3338);--panel:light-dark(#f3f5f6,#181d21);--glass:light-dark(#d4ebee,#23434a);--red:light-dark(#c8401a,#ff7a52);--green:light-dark(#1d7f53,#4cc38a);--hi:light-dark(#fff1c7,#3a3218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.05}
+h1{font-size:clamp(30px,4vw,44px);margin:0}
+h2{font-size:26px;margin:0 0 12px}
+.band{padding:22px max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink)}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+.main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font-weight:600;font-size:15px;margin-bottom:6px}
+label{display:block;font-size:14px;color:var(--mute);margin:8px 0 3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+input,select{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 10px;min-height:44px}
+input:focus,select:focus,button:focus{outline:2px solid var(--ink);outline-offset:1px}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:7px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-bottom:12px}
+.fig1{border-top:3px solid var(--ink);padding-top:6px}
+.fig1 .big{font-size:30px;white-space:nowrap}
+.fig1 span{display:block;color:var(--mute);font-size:13px}
+.fig1.bad{border-color:var(--red)}.fig1.bad .big{color:var(--red)}
+.fig1.ok{border-color:var(--green)}
+.fig1.wide{grid-column:span 2}
+.draw{position:relative;height:clamp(340px,52vw,560px);border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.draw svg{position:absolute;inset:0;width:100%;height:100%}
+.draw text{font-family:Barlow,sans-serif}
+.err{color:var(--red);font-weight:600;margin:8px 0 0}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0}
+.chip{font:600 13px Barlow,sans-serif;text-align:center;border-radius:20px;padding:2px 8px;white-space:nowrap}
+.chip.pass{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.chip.fail{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.chip.flag{background:var(--hi);color:var(--ink)}
+.checks b{font-weight:600}
+.checks small{display:block;color:var(--mute);font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:6px 8px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:14px}
+.die h3{font-size:16px;margin:0 0 4px;font-weight:600}
+.die p{margin:0 0 6px;color:var(--mute);font-size:14px}
+.bar{display:flex;height:22px;border:1px solid var(--ink);border-radius:3px;overflow:hidden;margin-bottom:4px;background:repeating-linear-gradient(45deg,transparent 0 5px,color-mix(in srgb,var(--mute) 22%,transparent) 5px 6px)}
+.bar i{display:block;height:100%;background:var(--frame,#b9bec4);border-right:2px solid var(--bg)}
+.bar i.trim{background:var(--mute)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.main,.grid2{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}.fig1 .big{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div><h1>FG 2000 elevation pilot</h1>
+  <p class="note">Screw spline, outside glazed, fixed framing. Pilot: checks are preliminary and need an engineer's review. Not for construction.</p></div>
+  <p class="note">Data: OBE FG-2000 install manual, structural chart and DWG; shop standards 24'-3" stock, 1/8" kerf, 3" end trim</p>
+</header>
+
+<section class="band main">
+  <form class="panel" id="f" autocomplete="off">
+    <fieldset><legend>Rough opening (inches)</legend>
+      <div class="row2"><div><label for="row">Width</label><input id="row" type="number" step="0.0625" value="240"></div>
+      <div><label for="roh">Height</label><input id="roh" type="number" step="0.0625" value="120"></div></div>
+      <div class="row3"><div><label for="jj">Jamb joints</label><input id="jj" type="number" step="0.0625" value="0.25"></div>
+      <div><label for="hj">Head joint</label><input id="hj" type="number" step="0.0625" value="0.25"></div>
+      <div><label for="sj">Sill joint</label><input id="sj" type="number" step="0.0625" value="0.25"></div></div>
+    </fieldset>
+    <fieldset><legend>Layout</legend>
+      <div class="row2"><div><label for="nb">Bays</label><input id="nb" type="number" min="1" max="12" value="4"></div>
+      <div><label for="sub">Subsill</label><select id="sub"></select></div></div>
+      <label for="bw">Bay DLO widths, left to right (blank = equal; leave one off to fill)</label><input id="bw" placeholder="e.g. 60, 48, 60">
+      <label for="hz">Horizontal centerlines above frame bottom (in)</label><input id="hz" value="96" placeholder="e.g. 24, 96">
+    </fieldset>
+    <fieldset><legend>Members and glass</legend>
+      <label for="mul">Intermediate mullion</label><select id="mul"></select>
+      <label for="fin">Finish</label><select id="fin"></select>
+      <div class="row2"><div><label for="gt">Glass</label><select id="gt"></select></div>
+      <div><label for="gtr">Treatment</label><select id="gtr"><option>Annealed</option><option>Heat strengthened</option><option selected>Tempered</option><option>Laminated</option></select></div></div>
+    </fieldset>
+    <fieldset><legend>Design</legend>
+      <div class="row2"><div><label for="wp">Wind pressure (psf, ASD)</label><input id="wp" type="number" step="1" value="25"></div>
+      <div><label for="rs">Mullion steel</label><select id="rs"><option value="">None</option><option value="rs1" selected>RS-1 if needed</option></select></div></div>
+    </fieldset>
+    <fieldset><legend>Rates (optional, blank = no price)</legend>
+      <div class="row3"><div><label for="ral">Al $/lb</label><input id="ral" type="number" step="0.01"></div>
+      <div><label for="rgl">Glass $/sf</label><input id="rgl" type="number" step="0.01"></div>
+      <div><label for="rhl">Hole $</label><input id="rhl" type="number" step="0.01"></div></div>
+    </fieldset>
+    <div class="tools"><button type="button" class="ghost" id="reset">Reset sample</button></div>
+  </form>
+
+  <div class="out">
+    <div class="figs" id="figs"></div>
+    <div class="draw" id="draw"><svg id="svg" role="img" aria-label="Elevation drawing"></svg></div>
+    <div id="errs"></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Checks</h2>
+  <ul class="checks" id="checks"></ul>
+</section>
+
+<section class="band grid2">
+  <div><h2>Cut list</h2><div class="tools"><button type="button" id="copy">Copy cut list (CSV)</button><span class="note" id="copied"></span></div><div class="scroll"><table id="cuts"></table></div></div>
+  <div><h2>Stock bars</h2><div class="bars" id="bars"></div></div>
+</section>
+
+<section class="band grid2">
+  <div><h2>Glass</h2><div class="scroll"><table id="glass"></table></div></div>
+  <div><h2>Fabrication and accessories</h2><div class="scroll"><table id="acc"></table></div></div>
+</section>
+
+<footer class="band">Assumptions to confirm: every vertical (jamb and mullion) gets an FG-2102 filler; each lite gets an FG-2106 glass stop top and bottom (DLO - 1/16"); FG-1133 gasket on both faces; 3" trim off each end of a bar; jambs are anchored to the opening and are not checked as spans; floor is at the bottom of the rough opening. Weights are computed from the DWG outlines (area x 12 x 0.0975 lb/in&sup3;). Design temper 6063-T5, 9,700 psi.</footer>
+
+<script>
+{
+const D={
+  stock:291,trim:3,kerf:0.125,sl:1.75,bite:0.625,E:10.1e6,Es:29e6,Fal:9700,Fst:20000,
+  w:{"FG-2100":0.878,"FG-2101":1.221,"FG-2102":0.485,"FG-2103":1.011,"FG-2104":1.384,"FG-2105":0.915,"FG-2106":0.316,"FG-2169":0.618,"FG-2246":0.987,"FG-2260":0.604},
+  name:{"FG-2100":"Jamb / mullion","FG-2101":"Heavy mullion","FG-2102":"Mullion filler","FG-2103":"Head","FG-2104":"Intermediate horizontal","FG-2105":"Sill","FG-2106":"Glass stop","FG-2169":"Subsill","FG-2246":"Subsill","FG-2260":"Subsill (8 psf water)"},
+  sub:[{p:"FG-2169",h:0.125,dam:"FG-2000-FP-4"},{p:"FG-2246",h:0.5,dam:"FG-3000-FP-78"},{p:"FG-2260",h:0.125,dam:"FG-2000-FP-2"}],
+  mul:[{p:"FG-2100",l:"FG-2100 + FG-2102 (I 2.491, S 1.107)",I:2.491,S:1.107},{p:"FG-2101",l:"FG-2101 + FG-2102 heavy (I 3.208, S 1.426)",I:3.208,S:1.426}],
+  rs1:{I:2.100,S:1.003,w:3.10},ih:{I:0.365,S:0.395},
+  fin:[["Clear Anodized","#b9bec4"],["Dark Bronze Anodized","#4d3b2a"],["Black Anodized","#26282c"],["Bone White Paint","#e6dfcd"],["Standard Paint Selection","#6f7f8a"]],
+  glass:[["1/4\" monolithic",0.25],["5/16\" monolithic",0.3125],["3/8\" monolithic",0.375]]
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const frac=x=>{const s=x<0?"-":"";x=Math.abs(x);let w=Math.floor(x),n=Math.round((x-w)*16);if(n===16){w++;n=0}let d=16;while(n&&n%2===0){n/=2;d/=2}return s+(n?(w?w+" ":"")+n+"/"+d:w)+'"'};
+const ftin=x=>{const f=Math.floor((x+1e-9)/12);return f+"'-"+frac(x-f*12)};
+const nums=s=>s.split(/[,\s]+/).filter(Boolean).map(Number).filter(v=>isFinite(v)&&v>0);
+$("sub").innerHTML=D.sub.map((s,i)=>`<option value="${i}">${s.p}, ${frac(s.h)}</option>`).join("");
+$("mul").innerHTML=D.mul.map((m,i)=>`<option value="${i}">${m.l}</option>`).join("");
+$("fin").innerHTML=D.fin.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join("");
+$("gt").innerHTML=D.glass.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join("");
+const KEY="fg2000-pilot-v1",IDS=["row","roh","jj","hj","sj","nb","sub","bw","hz","mul","fin","gt","gtr","wp","rs","ral","rgl","rhl"];
+const defaults={};IDS.forEach(i=>defaults[i]=$(i).value);
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)IDS.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+
+function nest(pieces){
+  const use=D.stock-2*D.trim,bars=[],over=[];
+  pieces.slice().sort((a,b)=>b-a).forEach(p=>{
+    if(p>use){over.push(p);return}
+    let b=bars.find(b=>b.rem>=p-1e-9);
+    if(!b){b={rem:use,cuts:[]};bars.push(b)}
+    b.cuts.push(p);b.rem-=p+D.kerf;
+  });
+  return {bars,over};
+}
+
+function calc(){
+  const v=Object.fromEntries(IDS.map(i=>[i,$(i).value]));
+  const n=+v.nb|0,sub=D.sub[+v.sub],mul=D.mul[+v.mul],fin=D.fin[+v.fin],gth=D.glass[+v.gt][1],psf=gth*13,p=+v.wp||0;
+  const R={v,err:[],checks:[],cuts:[],lites:[],sub,mul,fin,n};
+  const FW=+v.row-2*(+v.jj),FH=+v.roh-(+v.hj)-(+v.sj),MH=FH-sub.h;
+  Object.assign(R,{FW,FH,MH});
+  if(!(n>=1&&n<=12))R.err.push("Bays must be 1 to 12.");
+  if(!(FW>24&&FH>24))R.err.push("Rough opening is too small.");
+  if(R.err.length)return R;
+  // bays
+  const tot=FW-(n+1)*D.sl,list=nums(v.bw);let bays;
+  if(!list.length)bays=Array(n).fill(tot/n);
+  else if(list.length===n-1){const r=tot-list.reduce((a,b)=>a+b,0);bays=[...list,r]}
+  else if(list.length===n){bays=list;const s=list.reduce((a,b)=>a+b,0);if(Math.abs(s-tot)>1/32)R.err.push(`Bay DLOs add to ${frac(s)} but the frame leaves ${frac(tot)}. Leave one width off to fill.`)}
+  else R.err.push(`Enter ${n} bay widths, or ${n-1} to let the last one fill.`);
+  if(bays&&bays.some(b=>b<6))R.err.push("A bay DLO is under 6\".");
+  // rows: centerline heights above frame bottom
+  const hz=nums(v.hz).sort((a,b)=>a-b),edges=[sub.h+D.sl];
+  hz.forEach(c=>{edges.push(c-D.sl/2,c+D.sl/2)});edges.push(FH-D.sl);
+  const rows=[];for(let i=0;i<edges.length;i+=2)rows.push({y0:edges[i],h:edges[i+1]-edges[i]});
+  if(rows.some(r=>r.h<6))R.err.push("A horizontal is too close to the head, sill or another horizontal (row DLO under 6\").");
+  if(R.err.length)return R;
+  Object.assign(R,{bays,rows,hz});
+  // cut list
+  const add=(mark,part,len,qty,note="")=>R.cuts.push({mark,part,len,qty,note});
+  const subLen=FW+0.25,use=D.stock-2*D.trim,subN=Math.ceil(subLen/use);
+  add("SS",sub.p,subLen/subN,subN,subN>1?`spliced in ${subN} with UW-466 splice sheet`:"");
+  add("J","FG-2100",MH,2);
+  if(n>1)add("M",mul.p,MH,n-1);
+  add("F","FG-2102",MH,n+1,"filler at every vertical");
+  bays.forEach(b=>{add("H","FG-2103",b,1);add("S","FG-2105",b,1);if(hz.length)add("I","FG-2104",b,hz.length);add("GS","FG-2106",b-1/16,2*rows.length)});
+  // merge same mark/part/len
+  const m=new Map();R.cuts.forEach(c=>{const k=c.mark+c.part+c.len.toFixed(4);m.has(k)?m.get(k).qty+=c.qty:m.set(k,{...c})});R.cuts=[...m.values()];
+  // lites
+  let x=D.sl;bays.forEach((b,bi)=>{rows.forEach((r,ri)=>{R.lites.push({bi,ri,x,y:r.y0,w:b,h:r.h,gw:b+D.bite,gh:r.h+D.bite})});x+=b+D.sl});
+  const sizes=new Map();R.lites.forEach(l=>{const k=frac(l.gw)+"x"+frac(l.gh);if(!sizes.has(k))sizes.set(k,"G"+(sizes.size+1));l.tag=sizes.get(k)});
+  // nesting
+  const byDie={};R.cuts.forEach(c=>{(byDie[c.part]=byDie[c.part]||[]).push(...Array(c.qty).fill(c.len))});
+  R.nest=Object.entries(byDie).map(([part,ps])=>{const r=nest(ps),lbft=D.w[part];const used=ps.reduce((a,b)=>a+b,0);
+    return {part,pieces:ps.length,...r,lbft,buyLb:r.bars.length*D.stock/12*lbft,useLb:used/12*lbft}});
+  R.barsN=R.nest.reduce((a,d)=>a+d.bars.length,0);R.buyLb=R.nest.reduce((a,d)=>a+d.buyLb,0);R.useLb=R.nest.reduce((a,d)=>a+d.useLb,0);
+  R.nest.forEach(d=>{if(d.over.length)R.err.push(`${d.part}: ${d.over.length} piece(s) of ${frac(d.over[0])} are longer than a usable bar (${frac(use)}).`)});
+  // structural: intermediate mullions
+  const C=R.checks,ck=(st,t,d)=>C.push({st,t,d});
+  R.mfail=[];
+  const L=MH,lim=L<=162?L/175:Math.min(L/240+0.25,1.25),limTxt=L<=162?"L/175":"L/240 + 1/4\"";
+  if(n>1){let worst=null;
+    for(let i=1;i<n;i++){const trib=((bays[i-1]+D.sl)+(bays[i]+D.sl))/2,q=p*trib/144,M=q*L*L/8;
+      const fb=M/mul.S,dl=5*q*L**4/(384*D.E*mul.I);const r={i,trib,q,M,fb,dl,ok:fb<=D.Fal&&dl<=lim};
+      if(!r.ok)R.mfail.push(i);if(!worst||Math.max(fb/D.Fal,dl/lim)>Math.max(worst.fb/D.Fal,worst.dl/lim))worst=r}
+    const w=worst;
+    ck(w.ok?"pass":"fail","Mullion wind load",`Worst mullion ${w.i}: span ${frac(L)}, tributary ${frac(w.trib)}, ${p} psf. Stress ${Math.round(w.fb).toLocaleString()} of ${D.Fal.toLocaleString()} psi; deflection ${w.dl.toFixed(3)}" of ${lim.toFixed(3)}" (${limTxt}).`);
+    if(!w.ok&&v.rs){const nI=D.rs1.I*D.Es/D.E,It=mul.I+nI,fa=w.M*mul.I/It/mul.S,fs=w.M*nI/It/D.rs1.S,dl=5*w.q*L**4/(384*D.E*It),ok=fa<=D.Fal&&fs<=D.Fst&&dl<=lim;
+      ck(ok?"pass":"fail","Mullion with RS-1 steel",`Sharing by stiffness: aluminum ${Math.round(fa).toLocaleString()} psi, steel ${Math.round(fs).toLocaleString()} of ${D.Fst.toLocaleString()} psi, deflection ${dl.toFixed(3)}". Adds ${(D.rs1.w*L/12).toFixed(1)} lb per mullion.`);
+      if(ok){C[C.length-2].st="flag";C[C.length-2].t="Mullion wind load, aluminum alone";R.rsN=R.mfail.length;R.mfail=[]}}
+  } else ck("pass","Mullion wind load","Single bay: no intermediate mullions. Jambs are anchored to the opening.");
+  // dead load on intermediate horizontals
+  if(hz.length){let worst=null;
+    R.lites.filter(l=>l.ri>0).forEach(l=>{const W=l.gw*l.gh/144*psf,P=W/2,Lh=l.w,a=Lh/8,dl=P*a*(3*Lh*Lh-4*a*a)/(24*D.E*D.ih.I),fb=P*a/D.ih.S;if(!worst||dl>worst.dl)worst={W,dl,fb,l}});
+    ck(worst.dl<=0.125&&worst.fb<=D.Fal?"pass":"fail","Glass dead load on intermediate horizontal",`Heaviest lite ${worst.l.tag}: ${worst.W.toFixed(0)} lb on two setting blocks at the 1/8 points. Deflection ${worst.dl.toFixed(3)}" of 1/8"; stress ${Math.round(worst.fb).toLocaleString()} psi.`)}
+  // safety glazing IBC 2406.4.3
+  const sj=+v.sj,tough=/Tempered|Laminated/.test(v.gtr);R.hazard=new Set();
+  R.lites.forEach(l=>{const bot=sj+l.y,top=bot+l.h,area=l.gw*l.gh/144;if(area>9&&bot<18&&top>36)R.hazard.add(l)});
+  ck(!R.hazard.size?"pass":tough?"pass":"fail","Safety glazing (IBC 2406.4.3)",R.hazard.size?`${R.hazard.size} lite(s) are over 9 sf with the bottom edge under 18" and top over 36" above the floor. ${tough?v.gtr+" glass meets this.":"These need tempered or laminated glass."}`:"No lite meets all of: over 9 sf, bottom under 18\", top over 36\" above the floor.");
+  ck(FW>288?"flag":"pass","Expansion verticals",FW>288?`Frame is ${ftin(FW)} wide. OBE requires expansion verticals at 20' max spacing over 24'. Not modeled in this pilot yet.`:`Frame is ${ftin(FW)} wide, under 24'.`);
+  ck("flag","Energy code","FG 2000 is non-thermal (OBE lists U above 0.43). It will exceed the prescriptive fixed-fenestration U-factor in most climate zones; check the project's energy compliance path.");
+  ck("flag","Glass strength (ASTM E1300)",`Not checked yet. Largest lite ${(Math.max(...R.lites.map(l=>l.gw*l.gh))/144).toFixed(1)} sf at ${p} psf.`);
+  ck("flag","Anchors","Sill anchors within 4\" of each side of every vertical per the install manual; size and spacing need a structural review.");
+  // accessories and fab
+  const hPieces=R.cuts.filter(c=>/^(H|S|I)$/.test(c.mark)).reduce((a,c)=>a+c.qty,0);
+  R.holes=hPieces*2*2;
+  const gk=R.lites.reduce((a,l)=>a+2*(l.w+0.25*l.w/12)+2*(l.h+0.75+0.25*l.h/12),0)*2/12;
+  R.acc=[["Holes, F drill 0.257\" in verticals (2 per horizontal end)",R.holes,"ea"],["FS-8 screw spline fasteners",R.holes,"ea"],["FG-1136 setting blocks",R.lites.length*2,"ea"],["FG-1133 glazing gasket, both faces",gk.toFixed(1),"ft"],[`${sub.dam} end dams`,2,"ea"],["Sill anchors (size by structural)",2*(n+1),"ea"],["Saw cuts",R.cuts.reduce((a,c)=>a+c.qty,0),"ea"]];
+  if(R.rsN)R.acc.unshift([`RS-1 steel reinforcement, ${frac(MH)} long, ${(D.rs1.w*MH/12*R.rsN).toFixed(0)} lb total`,R.rsN,"ea"]);
+  R.glassSf=R.lites.reduce((a,l)=>a+l.gw*l.gh/144,0);R.glassLb=R.glassSf*psf;
+  const ral=+v.ral,rgl=+v.rgl,rhl=+v.rhl;
+  R.price=(ral||rgl||rhl)?R.buyLb*(ral||0)+R.glassSf*(rgl||0)+R.holes*(rhl||0):null;
+  return R;
+}
+
+function drawSvg(R){
+  const s=$("svg"),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  if(R.err.length&&!R.lites.length){s.innerHTML="";return}
+  const padL=W<520?44:64,padR=W<520?44:72,padT=40,padB=58,sc=Math.min((W-padL-padR)/R.FW,(H-padT-padB)/R.FH);
+  const ox=padL+((W-padL-padR)-R.FW*sc)/2,oy=padT+((H-padT-padB)-R.FH*sc)/2;
+  const X=x=>ox+x*sc,Y=y=>oy+(R.FH-y)*sc,fc=R.fin[1],o=[];
+  const rect=(x,y,w,h,f,st="",ex="")=>o.push(`<rect x="${X(x).toFixed(1)}" y="${Y(y+h).toFixed(1)}" width="${(w*sc).toFixed(1)}" height="${(h*sc).toFixed(1)}" fill="${f}" ${st} ${ex}/>`);
+  const ink="var(--ink)",mute="var(--mute)",red="var(--red)";
+  R.lites.forEach(l=>{const bad=R.hazard.has(l)&&!/Tempered|Laminated/.test(R.v.gtr);rect(l.x,l.y,l.w,l.h,"var(--glass)",`stroke="${bad?red:"none"}" stroke-width="${bad?3:0}"`);
+    if(l.w*sc>34&&l.h*sc>22)o.push(`<text x="${X(l.x+l.w/2)}" y="${Y(l.y+l.h/2)+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${ink}">${l.tag}</text>`)});
+  rect(0,0,R.FW,R.sub.h,fc,`stroke="${ink}" stroke-width=".6"`);
+  let x=0;const vx=[0];R.bays.forEach(b=>{x+=D.sl+b;vx.push(x)});
+  vx.forEach((vx0,i)=>{const fail=R.mfail.includes(i);rect(vx0,R.sub.h,D.sl,R.MH,fc,`stroke="${fail?red:ink}" stroke-width="${fail?3:.6}"`)});
+  R.bays.forEach((b,i)=>{const x0=vx[i]+D.sl;rect(x0,R.FH-D.sl,b,D.sl,fc,`stroke="${ink}" stroke-width=".6"`);rect(x0,R.sub.h,b,D.sl,fc,`stroke="${ink}" stroke-width=".6"`);R.hz.forEach(c=>rect(x0,c-D.sl/2,b,D.sl,fc,`stroke="${ink}" stroke-width=".6"`))});
+  const dim=(x1,y1,x2,y2,t,side)=>{o.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${mute}" stroke-width="1"/>`);
+    [[x1,y1],[x2,y2]].forEach(([a,b])=>o.push(`<line x1="${a-4}" y1="${b+4}" x2="${a+4}" y2="${b-4}" stroke="${mute}" stroke-width="1.4"/>`));
+    const mx=(x1+x2)/2,my=(y1+y2)/2;o.push(side==="v"?`<text transform="translate(${mx+(t.r?14:-8)} ${my}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="${mute}">${t.s}</text>`:`<text x="${mx}" y="${my+(t.b?17:-6)}" text-anchor="middle" font-size="12.5" fill="${mute}">${t.s}</text>`)};
+  const yb=Y(0)+38;dim(X(0),yb,X(R.FW),yb,{s:"Frame "+ftin(R.FW)+" ("+frac(R.FW)+")",b:true});
+  R.bays.forEach((b,i)=>{const x0=vx[i]+D.sl;if(b*sc>46)dim(X(x0),Y(R.FH)-14,X(x0+b),Y(R.FH)-14,{s:frac(b)})});
+  const xl=X(0)-26;dim(xl,Y(0),xl,Y(R.FH),{s:"Frame "+ftin(R.FH)},"v");
+  const xr=X(R.FW)+22;R.rows.forEach(r=>{if(r.h*sc>40)dim(xr,Y(r.y0),xr,Y(r.y0+r.h),{s:frac(r.h),r:true},"v")});
+  s.innerHTML=o.join("");
+}
+
+let R;
+function render(){
+  try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(IDS.map(i=>[i,$(i).value]))))}catch(e){}
+  R=calc();document.documentElement.style.setProperty("--frame",R.fin[1]);
+  $("errs").innerHTML=R.err.map(e=>`<p class="err">${esc(e)}</p>`).join("");
+  const ok=R.checks.filter(c=>c.st==="fail").length;
+  const f=R.lites.length?[[ftin(R.FW)+" x "+ftin(R.FH),"frame width x height","wide"],[R.lites.length,"lites, "+R.glassSf.toFixed(0)+" sf glass"],[R.barsN,"stock bars, 24'-3\""],[R.buyLb.toFixed(0)+" lb","aluminum bought, "+(100*R.useLb/R.buyLb).toFixed(0)+"% used"],[ok?ok+" fail":"No fails",R.checks.filter(c=>c.st==="flag").length+" flags to review",ok?"bad":"ok"]].concat(R.price==null?[]:[["$"+Math.round(R.price).toLocaleString(),"aluminum, glass, holes"]]):[];
+  $("figs").innerHTML=f.map(a=>`<div class="fig1 ${a[2]||""}"><div class="big">${esc(a[0])}</div><span>${esc(a[1])}</span></div>`).join("");
+  $("checks").innerHTML=R.checks.map(c=>`<li><span class="chip ${c.st}">${c.st==="flag"?"Review":c.st==="pass"?"Pass":"Fail"}</span><div><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div></li>`).join("");
+  $("cuts").innerHTML=R.cuts.length?`<thead><tr><th>Mark</th><th>Part</th><th>Description</th><th class="n">Length</th><th class="n">Qty</th><th class="n">lb</th></tr></thead><tbody>`+R.cuts.map(c=>`<tr><td>${c.mark}</td><td>${c.part}</td><td>${esc(D.name[c.part]||"")}${c.note?`<br><small class="note">${esc(c.note)}</small>`:""}</td><td class="n">${frac(c.len)}</td><td class="n">${c.qty}</td><td class="n">${(c.len*c.qty/12*D.w[c.part]).toFixed(1)}</td></tr>`).join("")+"</tbody>":"";
+  const use=D.stock-2*D.trim;
+  $("bars").innerHTML=(R.nest||[]).map(d=>`<div class="die"><h3>${d.part} ${esc(D.name[d.part]||"")}</h3><p>${d.pieces} pieces in ${d.bars.length} bar${d.bars.length>1?"s":""}, ${d.lbft} lb/ft, ${d.buyLb.toFixed(1)} lb bought, ${d.useLb.toFixed(1)} lb used</p>`+d.bars.map(b=>`<div class="bar" title="${b.cuts.map(frac).join(", ")}; drop ${frac(Math.max(b.rem,0))}"><i class="trim" style="width:${100*D.trim/D.stock}%"></i>${b.cuts.map(c=>`<i style="width:${100*c/D.stock}%"></i>`).join("")}</div>`).join("")+`</div>`).join("")+(R.nest?`<p class="note">Each bar: 3" trim, then cuts with 1/8" kerf; hatched = drop. Usable length ${frac(use)}.</p>`:"");
+  const g=new Map();R.lites.forEach(l=>{const k=l.tag;g.has(k)?g.get(k).q++:g.set(k,{l,q:1})});
+  $("glass").innerHTML=R.lites.length?`<thead><tr><th>Tag</th><th class="n">Width</th><th class="n">Height</th><th class="n">Qty</th><th class="n">sf</th><th>Make-up</th></tr></thead><tbody>`+[...g.values()].map(({l,q})=>`<tr><td>${l.tag}</td><td class="n">${frac(l.gw)}</td><td class="n">${frac(l.gh)}</td><td class="n">${q}</td><td class="n">${(l.gw*l.gh/144*q).toFixed(1)}</td><td>${esc(D.glass[+R.v.gt][0]+" "+R.v.gtr.toLowerCase())}</td></tr>`).join("")+"</tbody>":"";
+  $("acc").innerHTML=R.acc?`<thead><tr><th>Item</th><th class="n">Qty</th><th>Unit</th></tr></thead><tbody>`+R.acc.map(a=>`<tr><td>${esc(a[0])}</td><td class="n">${a[1]}</td><td>${a[2]}</td></tr>`).join("")+`<tr><td>Glass weight</td><td class="n">${R.glassLb.toFixed(0)}</td><td>lb</td></tr></tbody>`:"";
+  drawSvg(R);
+}
+const ro=new ResizeObserver(()=>R&&drawSvg(R));ro.observe($("draw"));
+$("f").addEventListener("input",render);$("f").addEventListener("change",render);$("f").addEventListener("submit",e=>e.preventDefault());
+$("reset").addEventListener("click",()=>{IDS.forEach(i=>$(i).value=defaults[i]);render()});
+$("copy").addEventListener("click",async()=>{const t="Mark,Part,Description,Length (in),Qty\n"+R.cuts.map(c=>[c.mark,c.part,D.name[c.part]||"",c.len.toFixed(4),c.qty].join(",")).join("\n");
+  try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied."}catch(e){$("copied").textContent="Copy was blocked by the viewer."}});
+render();
+}
+</script>
+</body>
+</html>
