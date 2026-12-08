@@ -33,7 +33,7 @@
       "standard": "ASTM E283"
     },
     "water_resistance_psf": 10,
-    "alloy_spec": "ASTM B221 6063-T5 (spec section); structural charts use T6 at 15,000 psi allowable",
+    "alloy_spec": "ASTM B221 6063-T5 per spec section; design uses T5. OBE's structural charts assume T6 at 15,000 psi.",
     "source": [
       "obe-site",
       "sell-sheet",
@@ -44,6 +44,10 @@
   "manufacturing": {
     "stock_length_in": 291,
     "stock_length_label": "24'-3\"",
+    "saw_kerf_in": 0.125,
+    "end_trim_in": 3.0,
+    "end_trim_note": "Applied as 3\" at each end of a bar (285\" usable) until confirmed whether 3\" is per end or per bar.",
+    "remnant_rule": "A drop is reusable if it is at least as long as a piece still needed for the same die and finish; otherwise it is scrap and charged.",
     "source": [
       "obe-mfg-standard"
     ]
@@ -67,7 +71,9 @@
       "role": [
         "jamb",
         "mullion"
-      ]
+      ],
+      "weight_lb_ft": 0.878,
+      "area_in2": 0.75
     },
     {
       "part": "FG-2101",
@@ -75,42 +81,54 @@
       "role": [
         "door_jamb",
         "heavy_mullion"
-      ]
+      ],
+      "weight_lb_ft": 1.221,
+      "area_in2": 1.0433
     },
     {
       "part": "FG-2102",
       "description": "Horizontal / mullion filler",
       "role": [
         "filler"
-      ]
+      ],
+      "weight_lb_ft": 0.485,
+      "area_in2": 0.4149
     },
     {
       "part": "FG-2103",
       "description": "Outside glazed head / inside glazed sill / intermediate mullion option",
       "role": [
         "head"
-      ]
+      ],
+      "weight_lb_ft": 1.011,
+      "area_in2": 0.8643
     },
     {
       "part": "FG-2104",
       "description": "Intermediate horizontal",
       "role": [
         "intermediate_horizontal"
-      ]
+      ],
+      "weight_lb_ft": 1.384,
+      "area_in2": 1.1831
     },
     {
       "part": "FG-2105",
       "description": "Outside glazed sill / inside glazed head",
       "role": [
         "sill"
-      ]
+      ],
+      "weight_lb_ft": 0.915,
+      "area_in2": 0.7821
     },
     {
       "part": "FG-2106",
       "description": "Glass stop",
       "role": [
         "glass_stop"
-      ]
+      ],
+      "weight_lb_ft": 0.316,
+      "area_in2": 0.2699
     },
     {
       "part": "FG-2107",
@@ -118,193 +136,246 @@
       "role": [
         "mullion_stack",
         "door_jamb"
-      ]
+      ],
+      "weight_lb_ft": 1.757,
+      "area_in2": 1.5014
     },
     {
       "part": "FG-2108",
       "description": "Expansion mullion half",
       "role": [
         "expansion_mullion"
-      ]
+      ],
+      "weight_lb_ft": 0.838,
+      "area_in2": 0.7165
     },
     {
       "part": "FG-2109",
       "description": "Expansion mullion half",
       "role": [
         "expansion_mullion"
-      ]
+      ],
+      "weight_lb_ft": 0.984,
+      "area_in2": 0.8411
     },
     {
       "part": "FG-2110",
       "description": "Self-mating 180 degree post",
       "role": [
         "post_180"
-      ]
+      ],
+      "weight_lb_ft": 1.313,
+      "area_in2": 1.1225
     },
     {
       "part": "FG-2111",
       "description": "Corner mullion half",
       "role": [
         "corner"
-      ]
+      ],
+      "weight_lb_ft": 1.521,
+      "area_in2": 1.3
     },
     {
       "part": "FG-2112",
       "description": "Corner mullion closure",
       "role": [
         "corner"
-      ]
+      ],
+      "weight_lb_ft": 1.181,
+      "area_in2": 1.009
     },
     {
       "part": "FG-2115",
       "description": "Sill insert (stack assembly)",
       "role": [
         "stack"
-      ]
+      ],
+      "weight_lb_ft": 0.652,
+      "area_in2": 0.5574
     },
     {
       "part": "FG-2122",
       "description": "Aluminum flat filler",
       "role": [
         "filler"
-      ]
+      ],
+      "weight_lb_ft": 0.371,
+      "area_in2": 0.3168
     },
     {
       "part": "FG-2138",
       "description": "135 degree corner mullion",
       "role": [
         "corner"
-      ]
+      ],
+      "weight_lb_ft": 1.326,
+      "area_in2": 1.1334
     },
     {
       "part": "FG-2139",
       "description": "Head receptor (1-piece)",
       "role": [
         "head_receptor"
-      ]
+      ],
+      "weight_lb_ft": 1.098,
+      "area_in2": 0.9387
     },
     {
       "part": "FG-2140",
       "description": "Mullion filler at 135 degree corner",
       "role": [
         "corner"
-      ]
+      ],
+      "weight_lb_ft": 0.633,
+      "area_in2": 0.5412
     },
     {
       "part": "FG-2141",
       "description": "Sidelite base horizontal / sill",
       "role": [
         "sidelite_base"
-      ]
+      ],
+      "weight_lb_ft": 2.297,
+      "area_in2": 1.9635
     },
     {
       "part": "FG-2152",
       "description": "Intermediate horizontal (stack assembly)",
       "role": [
         "stack"
-      ]
+      ],
+      "weight_lb_ft": 0.872,
+      "area_in2": 0.7454
     },
     {
       "part": "FG-2154",
       "description": "Adjustable mullion half",
       "role": [
         "adjustable_mullion"
-      ]
+      ],
+      "weight_lb_ft": 0.932,
+      "area_in2": 0.7965
     },
     {
       "part": "FG-2155",
       "description": "Adjustable mullion half",
       "role": [
         "adjustable_mullion"
-      ]
+      ],
+      "weight_lb_ft": 1.096,
+      "area_in2": 0.9364
     },
     {
       "part": "FG-2158",
       "description": "Head channel (stack assembly)",
       "role": [
         "stack"
-      ]
+      ],
+      "weight_lb_ft": 0.717,
+      "area_in2": 0.6131
     },
     {
       "part": "FG-2159",
       "description": "Head insert (stack assembly)",
       "role": [
         "stack"
-      ]
+      ],
+      "weight_lb_ft": 0.667,
+      "area_in2": 0.5698
     },
     {
       "part": "FG-2160",
       "description": "Sill channel (stack assembly)",
       "role": [
         "stack"
-      ]
+      ],
+      "weight_lb_ft": 0.76,
+      "area_in2": 0.6493
     },
     {
       "part": "FG-2169",
       "description": "Subsill (typical)",
       "role": [
         "subsill"
-      ]
+      ],
+      "weight_lb_ft": 0.618,
+      "area_in2": 0.5283
     },
     {
       "part": "FG-2180",
       "description": "Subsill (inside glazed system only)",
       "role": [
         "subsill"
-      ]
+      ],
+      "weight_lb_ft": 0.739,
+      "area_in2": 0.6315
     },
     {
       "part": "FG-2188",
       "description": "Thermal flat filler",
       "role": [
         "filler"
-      ]
+      ],
+      "weight_lb_ft": "n/a (PVC)",
+      "material": "PVC"
     },
     {
       "part": "FG-2246",
       "description": "Subsill option (outside glazed only)",
       "role": [
         "subsill"
-      ]
+      ],
+      "weight_lb_ft": 0.987,
+      "area_in2": 0.8432
     },
     {
       "part": "FG-2260",
       "description": "Subsill (limited to 8 psf water)",
       "role": [
         "subsill"
-      ]
+      ],
+      "weight_lb_ft": 0.604,
+      "area_in2": 0.516
     },
     {
       "part": "FG-1123",
       "description": "Pocket filler",
       "role": [
         "filler"
-      ]
+      ],
+      "weight_lb_ft": 0.123,
+      "area_in2": 0.1048
     },
     {
       "part": "FG-1190",
       "description": "Pocket filler",
       "role": [
         "filler"
-      ]
+      ],
+      "weight_lb_ft": 0.097,
+      "area_in2": 0.0833
     },
     {
       "part": "MO-243",
       "description": "Head receptor (2-piece)",
       "role": [
         "head_receptor"
-      ]
+      ],
+      "weight_lb_ft": 0.885,
+      "area_in2": 0.7561
     },
     {
       "part": "MO-244",
       "description": "Head receptor (2-piece) closure",
       "role": [
         "head_receptor"
-      ]
+      ],
+      "weight_lb_ft": 0.512,
+      "area_in2": 0.438
     }
   ],
-  "extrusions_note": "Part names checked against the install manual parts list (pages 33-35). Weights (lb/ft) are needs_obe.",
-  "extrusion_weight_lb_ft": "needs_obe",
+  "extrusions_note": "Part names checked against the install manual parts list (pages 33-35). Area and weight are computed from each die's outline block in the FG 2000 Storefront DWG (source 'dwg-geometry'); weight = area x 12 in/ft x 0.0975 lb/in^3 (6063). FG-2188 is a PVC thermal filler (install manual 15.0), so it has no aluminum weight.",
   "section_properties": {
     "_axis": "Strong axis (wind) unless noted. Units in^4 and in^3.",
     "members": [
@@ -313,54 +384,73 @@
           "FG-2100",
           "FG-2102"
         ],
-        "Ix_in4": 2.607,
-        "Sx_in3": 1.159,
-        "use": "screw spline mullion with filler"
+        "use": "screw spline mullion with filler",
+        "I_chart_in4": 2.607,
+        "I_dwg_in4": 2.491,
+        "I_design_in4": 2.491,
+        "S_chart_in3": 1.159,
+        "S_design_in3": 1.107
       },
       {
         "members": [
           "FG-2101",
           "FG-2102"
         ],
-        "Ix_in4": 3.22,
-        "Sx_in3": 1.431,
-        "use": "heavy mullion with filler"
+        "use": "heavy mullion with filler",
+        "I_chart_in4": 3.22,
+        "I_dwg_in4": 3.208,
+        "I_design_in4": 3.208,
+        "S_chart_in3": 1.431,
+        "S_design_in3": 1.426
       },
       {
         "members": [
           "FG-2107"
         ],
-        "Ix_in4": 2.923,
-        "Sx_in3": 1.299,
-        "use": "stack / tubular mullion"
+        "use": "stack / tubular mullion",
+        "I_chart_in4": 2.923,
+        "I_dwg_in4": 3.085,
+        "I_design_in4": 2.923,
+        "S_chart_in3": 1.299,
+        "S_design_in3": 1.299
       },
       {
         "members": [
           "FG-2104"
         ],
-        "I_in4": 0.365,
-        "S_in3": 0.395,
-        "use": "intermediate horizontal, dead load (vertical) axis"
+        "use": "intermediate horizontal, dead load (vertical) axis",
+        "I_chart_in4": 0.365,
+        "I_dwg_in4": 0.365,
+        "I_design_in4": 0.365,
+        "S_chart_in3": 0.395,
+        "S_design_in3": 0.395
       },
       {
         "members": [
           "RS-1"
         ],
         "material": "A36 steel",
-        "Ix_in4": 2.1,
-        "Sx_in3": 1.003,
-        "use": "steel reinforcement"
+        "use": "steel reinforcement",
+        "I_chart_in4": 2.1,
+        "I_dwg_in4": 2.1,
+        "I_design_in4": 2.1,
+        "S_chart_in3": 1.003,
+        "S_design_in3": 1.003
       }
     ],
     "allowable_stress_psi": {
-      "aluminum_6063_T6": 15000,
+      "aluminum_6063_T5": 9700,
+      "aluminum_6063_T6_obe_chart": 15000,
       "steel_A36": 20000
     },
     "wind_deflection": "AAMA TIR-A11: L/175 up to 13'-6\", L/240 + 1/4\" above 13'-6\", 1-1/4\" maximum; single span",
     "dead_load": "Intermediate horizontal max 1/8\" deflection at center; 1/4\" glass at 3.25 psf on two setting blocks at 1/4 or 1/8 points",
     "source": [
       "structural-chart"
-    ]
+    ],
+    "_design_rule": "Design uses the lower of OBE's chart and the DWG geometry. S_design scales the chart S by the same ratio when the DWG is lower. The differences (FG-2100+2102 -4.4%, FG-2107 +5.5%) should be reconciled with OBE engineering.",
+    "temper_for_design": "6063-T5 (conservative, per project owner 2026-12-08)",
+    "allowable_note": "T5 allowable = Fty 16 ksi / 1.65, the same basis that gives OBE's 15,000 psi for T6 (25 ksi / 1.65). Engineer to confirm. Deflection limits and E (10,100 ksi) are unchanged by temper."
   },
   "subsills": [
     {
@@ -505,6 +595,415 @@
     "structural-chart": "OBE FG-2000 Storefront Windload and Dead Load Charts, November 2011",
     "spec": "OBE FG-2000 Specifications (DOCX from the system page)",
     "dwg": "OBE FG 2000 Storefront DWG, center set 1-3/4\" x 4-1/2\"",
-    "obe-mfg-standard": "OBE manufacturing standard, stated by the project owner: every extrusion is 24'-3\""
+    "obe-mfg-standard": "OBE manufacturing standards stated by the project owner (2026-12-07/08): stock 24'-3\", saw kerf 1/8\", end trim 3\", reuse any drop long enough",
+    "dwg-geometry": "Areas and inertias computed from the die outline blocks in the FG 2000 Storefront DWG (tools/dwg/die_props.py)"
+  },
+  "die_geometry": {
+    "_about": "Computed from the die outline blocks in the FG 2000 Storefront DWG with ECStest/tools/dwg/die_props.py. Axes are as drawn in each block (x across the block, y up); I values are about the centroid. Drawing outlines may simplify small features, so treat weights as estimates within a few percent until OBE confirms.",
+    "density_lb_in3": {
+      "aluminum_6063": 0.0975,
+      "steel": 0.2836
+    },
+    "dies": [
+      {
+        "part": "FG-1123",
+        "area_in2": 0.1048,
+        "weight_lb_ft": 0.123,
+        "bbox_in": [
+          0.275,
+          1.058
+        ],
+        "I_x_in4": 0.014,
+        "I_y_in4": 0.001,
+        "hollow": false
+      },
+      {
+        "part": "FG-1190",
+        "area_in2": 0.0833,
+        "weight_lb_ft": 0.097,
+        "bbox_in": [
+          0.26,
+          1.06
+        ],
+        "I_x_in4": 0.012,
+        "I_y_in4": 0.0,
+        "hollow": false
+      },
+      {
+        "part": "FG-2100",
+        "area_in2": 0.75,
+        "weight_lb_ft": 0.878,
+        "bbox_in": [
+          1.75,
+          4.5
+        ],
+        "I_x_in4": 1.99,
+        "I_y_in4": 0.25,
+        "hollow": false
+      },
+      {
+        "part": "FG-2101",
+        "area_in2": 1.0433,
+        "weight_lb_ft": 1.221,
+        "bbox_in": [
+          1.75,
+          4.5
+        ],
+        "I_x_in4": 2.707,
+        "I_y_in4": 0.316,
+        "hollow": false
+      },
+      {
+        "part": "FG-2102",
+        "area_in2": 0.4149,
+        "weight_lb_ft": 0.485,
+        "bbox_in": [
+          0.633,
+          4.0
+        ],
+        "I_x_in4": 0.501,
+        "I_y_in4": 0.015,
+        "hollow": false
+      },
+      {
+        "part": "FG-2103",
+        "area_in2": 0.8643,
+        "weight_lb_ft": 1.011,
+        "bbox_in": [
+          1.75,
+          4.5
+        ],
+        "I_x_in4": 2.106,
+        "I_y_in4": 0.263,
+        "hollow": false
+      },
+      {
+        "part": "FG-2104",
+        "area_in2": 1.1831,
+        "weight_lb_ft": 1.384,
+        "bbox_in": [
+          4.48,
+          1.75
+        ],
+        "I_x_in4": 0.365,
+        "I_y_in4": 2.208,
+        "hollow": true
+      },
+      {
+        "part": "FG-2105",
+        "area_in2": 0.7821,
+        "weight_lb_ft": 0.915,
+        "bbox_in": [
+          4.48,
+          1.75
+        ],
+        "I_x_in4": 0.208,
+        "I_y_in4": 1.766,
+        "hollow": false
+      },
+      {
+        "part": "FG-2106",
+        "area_in2": 0.2699,
+        "weight_lb_ft": 0.316,
+        "bbox_in": [
+          1.927,
+          1.234
+        ],
+        "I_x_in4": 0.036,
+        "I_y_in4": 0.142,
+        "hollow": false
+      },
+      {
+        "part": "FG-2107",
+        "area_in2": 1.5014,
+        "weight_lb_ft": 1.757,
+        "bbox_in": [
+          1.75,
+          4.5
+        ],
+        "I_x_in4": 3.085,
+        "I_y_in4": 0.674,
+        "hollow": true
+      },
+      {
+        "part": "FG-2108",
+        "area_in2": 0.7165,
+        "weight_lb_ft": 0.838,
+        "bbox_in": [
+          0.813,
+          4.5
+        ],
+        "I_x_in4": 1.434,
+        "I_y_in4": 0.049,
+        "hollow": false
+      },
+      {
+        "part": "FG-2109",
+        "area_in2": 0.8411,
+        "weight_lb_ft": 0.984,
+        "bbox_in": [
+          1.444,
+          4.5
+        ],
+        "I_x_in4": 2.042,
+        "I_y_in4": 0.12,
+        "hollow": false
+      },
+      {
+        "part": "FG-2110",
+        "area_in2": 1.1225,
+        "weight_lb_ft": 1.313,
+        "bbox_in": [
+          4.453,
+          4.5
+        ],
+        "I_x_in4": 2.479,
+        "I_y_in4": 2.457,
+        "hollow": false
+      },
+      {
+        "part": "FG-2111",
+        "area_in2": 1.3,
+        "weight_lb_ft": 1.521,
+        "bbox_in": [
+          4.453,
+          4.5
+        ],
+        "I_x_in4": 2.663,
+        "I_y_in4": 2.53,
+        "hollow": false
+      },
+      {
+        "part": "FG-2112",
+        "area_in2": 1.009,
+        "weight_lb_ft": 1.181,
+        "bbox_in": [
+          4.453,
+          4.5
+        ],
+        "I_x_in4": 2.5,
+        "I_y_in4": 2.367,
+        "hollow": false
+      },
+      {
+        "part": "FG-2115",
+        "area_in2": 0.5574,
+        "weight_lb_ft": 0.652,
+        "bbox_in": [
+          4.657,
+          1.885
+        ],
+        "I_x_in4": 0.155,
+        "I_y_in4": 0.891,
+        "hollow": false
+      },
+      {
+        "part": "FG-2122",
+        "area_in2": 0.3168,
+        "weight_lb_ft": 0.371,
+        "bbox_in": [
+          4.0,
+          0.357
+        ],
+        "I_x_in4": 0.001,
+        "I_y_in4": 0.481,
+        "hollow": false
+      },
+      {
+        "part": "FG-2138",
+        "area_in2": 1.1334,
+        "weight_lb_ft": 1.326,
+        "bbox_in": [
+          4.036,
+          4.854
+        ],
+        "I_x_in4": 3.046,
+        "I_y_in4": 1.356,
+        "hollow": false
+      },
+      {
+        "part": "FG-2139",
+        "area_in2": 0.9387,
+        "weight_lb_ft": 1.098,
+        "bbox_in": [
+          4.968,
+          1.562
+        ],
+        "I_x_in4": 0.139,
+        "I_y_in4": 2.962,
+        "hollow": false
+      },
+      {
+        "part": "FG-2140",
+        "area_in2": 0.5412,
+        "weight_lb_ft": 0.633,
+        "bbox_in": [
+          1.078,
+          4.0
+        ],
+        "I_x_in4": 0.559,
+        "I_y_in4": 0.065,
+        "hollow": false
+      },
+      {
+        "part": "FG-2141",
+        "area_in2": 1.9635,
+        "weight_lb_ft": 2.297,
+        "bbox_in": [
+          4.48,
+          4.26
+        ],
+        "I_x_in4": 3.208,
+        "I_y_in4": 6.188,
+        "hollow": false
+      },
+      {
+        "part": "FG-2152",
+        "area_in2": 0.7454,
+        "weight_lb_ft": 0.872,
+        "bbox_in": [
+          4.48,
+          1.75
+        ],
+        "I_x_in4": 0.223,
+        "I_y_in4": 1.844,
+        "hollow": false
+      },
+      {
+        "part": "FG-2154",
+        "area_in2": 0.7965,
+        "weight_lb_ft": 0.932,
+        "bbox_in": [
+          1.08,
+          4.518
+        ],
+        "I_x_in4": 1.726,
+        "I_y_in4": 0.079,
+        "hollow": false
+      },
+      {
+        "part": "FG-2155",
+        "area_in2": 0.9364,
+        "weight_lb_ft": 1.096,
+        "bbox_in": [
+          1.994,
+          4.518
+        ],
+        "I_x_in4": 2.275,
+        "I_y_in4": 0.222,
+        "hollow": false
+      },
+      {
+        "part": "FG-2158",
+        "area_in2": 0.6131,
+        "weight_lb_ft": 0.717,
+        "bbox_in": [
+          4.688,
+          1.75
+        ],
+        "I_x_in4": 0.152,
+        "I_y_in4": 1.975,
+        "hollow": false
+      },
+      {
+        "part": "FG-2159",
+        "area_in2": 0.5698,
+        "weight_lb_ft": 0.667,
+        "bbox_in": [
+          4.645,
+          1.585
+        ],
+        "I_x_in4": 0.1,
+        "I_y_in4": 0.76,
+        "hollow": false
+      },
+      {
+        "part": "FG-2160",
+        "area_in2": 0.6493,
+        "weight_lb_ft": 0.76,
+        "bbox_in": [
+          4.797,
+          2.0
+        ],
+        "I_x_in4": 0.168,
+        "I_y_in4": 2.225,
+        "hollow": false
+      },
+      {
+        "part": "FG-2169",
+        "area_in2": 0.5283,
+        "weight_lb_ft": 0.618,
+        "bbox_in": [
+          4.39,
+          2.125
+        ],
+        "I_x_in4": 0.206,
+        "I_y_in4": 1.094,
+        "hollow": false
+      },
+      {
+        "part": "FG-2180",
+        "area_in2": 0.6315,
+        "weight_lb_ft": 0.739,
+        "bbox_in": [
+          4.564,
+          2.125
+        ],
+        "I_x_in4": 0.208,
+        "I_y_in4": 1.635,
+        "hollow": false
+      },
+      {
+        "part": "FG-2246",
+        "area_in2": 0.8432,
+        "weight_lb_ft": 0.987,
+        "bbox_in": [
+          4.827,
+          2.25
+        ],
+        "I_x_in4": 0.248,
+        "I_y_in4": 2.61,
+        "hollow": false
+      },
+      {
+        "part": "FG-2260",
+        "area_in2": 0.516,
+        "weight_lb_ft": 0.604,
+        "bbox_in": [
+          4.75,
+          1.75
+        ],
+        "I_x_in4": 0.111,
+        "I_y_in4": 1.244,
+        "hollow": false
+      },
+      {
+        "part": "MO-243",
+        "area_in2": 0.7561,
+        "weight_lb_ft": 0.885,
+        "bbox_in": [
+          4.781,
+          2
+        ],
+        "I_x_in4": 0.259,
+        "I_y_in4": 1.857,
+        "hollow": false
+      },
+      {
+        "part": "MO-244",
+        "area_in2": 0.438,
+        "weight_lb_ft": 0.512,
+        "bbox_in": [
+          1.812,
+          2
+        ],
+        "I_x_in4": 0.183,
+        "I_y_in4": 0.139,
+        "hollow": false
+      }
+    ],
+    "source": [
+      "dwg-geometry"
+    ]
   }
 }
